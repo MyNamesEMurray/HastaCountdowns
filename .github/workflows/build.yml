@@ -26,15 +26,15 @@ jobs:
   ios:
     name: Build & test
     # Set the MACOS_RUNNER repository variable to use a different runner
-    # (for example a self-hosted Mac). Defaults to GitHub's macOS image.
-    runs-on: ${{ vars.MACOS_RUNNER || 'macos-26' }}
+    # (for example a self-hosted Mac). Defaults to GitHub's Xcode 27 image.
+    runs-on: ${{ vars.MACOS_RUNNER || 'xcode-27' }}
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v7
 
       - uses: ./.github/actions/xcode-project
         with:
-          xcode: ${{ vars.XCODE_VERSION }}
+          xcode: ${{ vars.XCODE_VERSION || '27' }}
 
       - name: Pick a simulator
         id: sim
