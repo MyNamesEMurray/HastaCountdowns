@@ -6,9 +6,9 @@ name: TestFlight
 # stored in the repo.
 #
 # Repository secrets (Settings > Secrets and variables > Actions):
-#   APP_STORE_CONNECT_KEY_ID       the API key's Key ID
-#   APP_STORE_CONNECT_ISSUER_ID    the Issuer ID
-#   APP_STORE_CONNECT_KEY_P8       the full contents of the .p8 file
+#   ASC_KEY_ID       the API key's Key ID
+#   ASC_ISSUER_ID    the Issuer ID
+#   ASC_KEY_P8       the full contents of the .p8 file
 #   APPLE_TEAM_ID                  the 10-character Developer Team ID
 
 on:
@@ -37,15 +37,15 @@ jobs:
 
       - name: Guard on secrets
         env:
-          KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
-          ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
-          KEY_P8: ${{ secrets.APP_STORE_CONNECT_KEY_P8 }}
+          KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          KEY_P8: ${{ secrets.ASC_KEY_P8 }}
           TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
         run: |
           missing=()
-          [ -n "$KEY_ID" ] || missing+=(APP_STORE_CONNECT_KEY_ID)
-          [ -n "$ISSUER_ID" ] || missing+=(APP_STORE_CONNECT_ISSUER_ID)
-          [ -n "$KEY_P8" ] || missing+=(APP_STORE_CONNECT_KEY_P8)
+          [ -n "$KEY_ID" ] || missing+=(ASC_KEY_ID)
+          [ -n "$ISSUER_ID" ] || missing+=(ASC_ISSUER_ID)
+          [ -n "$KEY_P8" ] || missing+=(ASC_KEY_P8)
           [ -n "$TEAM_ID" ] || missing+=(APPLE_TEAM_ID)
           if [ ${#missing[@]} -gt 0 ]; then
             echo "::error::Missing repository secrets: ${missing[*]}"
@@ -58,8 +58,8 @@ jobs:
 
       - name: Write App Store Connect API key
         env:
-          KEY_P8: ${{ secrets.APP_STORE_CONNECT_KEY_P8 }}
-          KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
+          KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          KEY_ID: ${{ secrets.ASC_KEY_ID }}
         run: |
           mkdir -p ~/private_keys
           echo "$KEY_P8" > ~/private_keys/AuthKey_${KEY_ID}.p8
@@ -67,9 +67,9 @@ jobs:
       - name: Next build number
         id: buildnum
         env:
-          ASC_KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
-          ASC_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
-          ASC_KEY_P8: ${{ secrets.APP_STORE_CONNECT_KEY_P8 }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
           BUNDLE_ID: com.exaltedpixels.Hasta
         run: |
           python3 -m venv "$RUNNER_TEMP/asc-venv"
@@ -114,8 +114,8 @@ jobs:
 
       - name: Export signed IPA
         env:
-          KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
-          ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
+          KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
           TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
         run: |
           set -o pipefail
@@ -150,8 +150,8 @@ jobs:
 
       - name: Upload to TestFlight
         env:
-          KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
-          ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
+          KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
         run: |
           set -o pipefail
           xcodebuild -exportArchive \

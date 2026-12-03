@@ -17,9 +17,9 @@ Add these repository secrets under **Settings > Secrets and variables > Actions*
 
 | Secret | Value |
 |---|---|
-| `APP_STORE_CONNECT_KEY_ID` | the API key's Key ID |
-| `APP_STORE_CONNECT_ISSUER_ID` | the Issuer ID |
-| `APP_STORE_CONNECT_KEY_P8` | the full contents of the `.p8` file |
+| `ASC_KEY_ID` | the API key's Key ID |
+| `ASC_ISSUER_ID` | the Issuer ID |
+| `ASC_KEY_P8` | the full contents of the `.p8` file |
 | `APPLE_TEAM_ID` | your 10-character Team ID |
 
 Then run **Actions > TestFlight > Run workflow**. Build numbers come from App Store Connect, and the version comes from the `version` input or the release tag (`v1.0.1` becomes `1.0.1`), falling back to `project.yml`.
