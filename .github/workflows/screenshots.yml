@@ -27,14 +27,14 @@ permissions:
 jobs:
   screenshots:
     name: Localized screenshots
-    runs-on: ${{ vars.MACOS_RUNNER || 'macos-26' }}
+    runs-on: ${{ vars.MACOS_RUNNER || 'xcode-27' }}
     timeout-minutes: 75
     steps:
       - uses: actions/checkout@v7
 
       - uses: ./.github/actions/xcode-project
         with:
-          xcode: ${{ vars.XCODE_VERSION }}
+          xcode: ${{ vars.XCODE_VERSION || '27' }}
 
       - name: Pick a simulator
         id: sim
